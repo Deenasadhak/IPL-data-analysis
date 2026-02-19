@@ -1,0 +1,52 @@
+IPL Data Analysis Project - Explanation Report
+==============================================
+
+1. Project Overview
+-------------------
+This project analyzes Indian Premier League (IPL) data from 2008 to 2024.
+The goal is to explore match trends, player performance, and team statistics.
+
+2. Dataset Information
+----------------------
+The analysis uses two main CSV files:
+- matches.csv: Contains summary details of 1,169 matches (teams, winner, venue, date, etc.).
+- deliveries.csv: Contains ball-by-ball data for 278,205 deliveries.
+This covers data from 2008 to 2024 (17 seasons).
+
+3. Data Cleaning & Preprocessing Steps taken
+--------------------------------------------
+The code in 'data/step.ipynb' performs the following cleaning related operations to ensure data quality:
+
+a) Handling Missing Values:
+   - 'winner': Missing values were filled with "No Result".
+   - 'city': Missing values were filled with "Unknown".
+   - 'target_runs' & 'target_overs': Missing values were set to 0 (likely for matches with no result or first innings issues).
+   - 'result_margin': Missing values set to 0.
+   - 'player_out': Missing values filled with "None" (indicating no wicket fell).
+   - 'wicket_kind': Missing values filled with "No Wicket".
+   - 'winning_outcome': Filled with "Unknown".
+
+b) Formatting Data:
+   - Date columns ('match_date' in matches, 'date' in deliveries) were converted to proper DateTime objects for time-based analysis.
+
+c) Removing Unnecessary Data:
+   - Dropped umpire-related columns ('match_referee', 'tv_umpire', 'reserve_umpire', 'umpire_1', 'umpire_2') as they were not needed for this analysis.
+   - Removed duplicate rows from both datasets to prevent skewed results.
+
+4. Data Analysis Performed
+--------------------------
+The notebook 'data/step.ipynb' performs a specific analysis to identify the top performing batsmen:
+- Grouped the ball-by-ball data by 'striker' (batter).
+- Summed up the 'runs_batter' for each striker.
+- Sorted the results in descending order.
+- Extracted the top 10 batsmen with the highest total runs.
+
+5. Visualizations
+-----------------
+The initial portion of the project has generated a bar chart visualization.
+- File: 'data/top_batsmen.png'
+- Content: Displays the top batsmen by run count.
+
+Summary
+-------
+The project has successfully established a clean data pipeline and performed initial batting performance analysis. The code is structured well to allow for further expansion into bowling analysis, team win rates, and venue statistics.
